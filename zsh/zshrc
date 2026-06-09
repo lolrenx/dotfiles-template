@@ -1,0 +1,29 @@
+# Source nix helpers before anything else (needed for command_not_found_handler order)
+_dotfiles_zsh="$HOME/projects/dotfiles/zsh"
+
+source "$_dotfiles_zsh/nix.zsh"
+
+# Source all other .zsh modules
+for _rc_file in "$_dotfiles_zsh"/*.zsh(N); do
+  [[ "${_rc_file:t}" == nix.zsh ]] && continue
+  source "$_rc_file"
+done
+unset _rc_file _dotfiles_zsh
+
+# PATH
+export PATH="/opt/homebrew/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+
+# Editor
+export EDITOR="nvim"
+export VISUAL="nvim"
+
+# Prompt
+if command -v starship >/dev/null 2>&1; then
+  eval "$(starship init zsh)"
+fi
+
+# direnv
+if command -v direnv >/dev/null 2>&1; then
+  eval "$(direnv hook zsh)"
+fi

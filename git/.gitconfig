@@ -1,0 +1,32 @@
+[user]
+	name = Your Name
+	email = you@example.com
+
+[core]
+	editor = nvim
+	autocrlf = input
+
+[pull]
+	rebase = true
+
+[push]
+	autoSetupRemote = true
+
+[rebase]
+	autoStash = true
+
+[merge]
+	conflictstyle = zdiff3
+
+[diff]
+	algorithm = histogram
+
+[branch]
+	sort = -committerdate
+
+[init]
+	defaultBranch = main
+
+[alias]
+	lg = log --oneline --graph --decorate
+	st = status -sb
